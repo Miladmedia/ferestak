@@ -1,0 +1,15 @@
+<resources>
+    <string name="app_name">فرستک</string>
+    <string name="screen_home_title">فرستک</string>
+    <string name="screen_home_subtitle">انتقال سریع فایل در شبکه محلی از طریق مرورگر وب بدون نصب اپ روی گیرنده</string>
+    <string name="action_choose_content">انتخاب محتوا و شروع</string>
+    <string name="action_stop_session">توقف فوری نشست</string>
+    <string name="action_copy_url">کپی نشانی</string>
+    <string name="status_idle">آماده</string>
+    <string name="status_preparing">در حال آماده‌سازی شبکه</string>
+    <string name="status_active">نشست فعال</string>
+    <string name="status_stopped">نشست متوقف شد</string>
+    <string name="status_error">خطا در راه‌اندازی</string>
+    <string name="biometric_title">تأیید هویت در فرستک</string>
+    <string name="biometric_subtitle">برای شروع اشتراک‌گذاری محلی اثر انگشت، چهره یا رمز دستگاه را تأیید کنید</string>
+</resources>
