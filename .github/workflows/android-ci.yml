@@ -23,7 +23,11 @@ jobs:
         uses: android-actions/setup-android@v3
         with:
           api-level: 35
-          packages: '["platform-tools", "platforms;android-35"]'
+
+      - name: Install required Android SDK packages
+        run: |
+          yes | sdkmanager --licenses > /dev/null || true
+          sdkmanager "platform-tools" "platforms;android-35"
 
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
