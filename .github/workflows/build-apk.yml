@@ -18,11 +18,11 @@ jobs:
         with:
           java-version: '17'
           distribution: 'temurin'
-
+          
       - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
+        uses: android-actions/setup-android@v4
         with:
-          api-level: 35
+          packages: 'platform-tools'
 
       - name: Install required Android SDK packages
         run: |
