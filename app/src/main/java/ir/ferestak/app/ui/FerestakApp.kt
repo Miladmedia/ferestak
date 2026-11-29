@@ -9,6 +9,7 @@ import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
@@ -195,11 +196,16 @@ fun FerestakApp(
                             val qrBitmap = remember(url) { generateSimpleQrMatrixBitmap(url) }
                             qrBitmap?.let {
                                 Spacer(Modifier.height(8.dp))
-                                Image(
-                                    bitmap = it.asImageBitmap(),
-                                    contentDescription = "کد QR اتصال فرستک",
-                                    modifier = Modifier.size(180.dp).align(Alignment.CenterHorizontally)
-                                )
+                                Box(
+                                    modifier = Modifier.fillMaxWidth(),
+                                    contentAlignment = Alignment.Center
+                                ) {
+                                    Image(
+                                        bitmap = it.asImageBitmap(),
+                                        contentDescription = "کد QR اتصال فرستک",
+                                        modifier = Modifier.size(180.dp)
+                                    )
+                                }
                             }
                         }
                     }
