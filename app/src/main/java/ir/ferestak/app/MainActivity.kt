@@ -4,7 +4,6 @@ import android.Manifest
 import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Bundle
-import android.provider.ContactsContract
 import android.widget.Toast
 import androidx.activity.compose.setContent
 import androidx.activity.result.contract.ActivityResultContracts
@@ -41,7 +40,7 @@ class MainActivity : FragmentActivity() {
         ActivityResultContracts.RequestPermission()
     ) { granted ->
         if (granted) {
-            pickContactLauncher.launch(ContactsContract.Contacts.CONTENT_URI)
+            pickContactLauncher.launch(null)
         } else {
             Toast.makeText(this, "مجوز دسترسی به مخاطب رد شد", Toast.LENGTH_SHORT).show()
         }
@@ -69,7 +68,7 @@ class MainActivity : FragmentActivity() {
         when (category) {
             ContentCategory.CONTACTS -> {
                 if (ContextCompat.checkSelfPermission(this, Manifest.permission.READ_CONTACTS) == PackageManager.PERMISSION_GRANTED) {
-                    pickContactLauncher.launch(ContactsContract.Contacts.CONTENT_URI)
+                    pickContactLauncher.launch(null)
                 } else {
                     contactsPermissionLauncher.launch(Manifest.permission.READ_CONTACTS)
                 }
