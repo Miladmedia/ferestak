@@ -31,9 +31,11 @@ object TokenManager {
 
     fun sanitizeFileName(rawName: String?): String {
         val cleaned = (rawName ?: "file")
+            .replace("../", "_")
+            .replace("..\\", "_")
+            .replace("..", "_")
             .replace("/", "_")
             .replace("\\", "_")
-            .replace("..", "_")
             .replace(Regex("[\\r\\n\"<>:]"), "_")
             .trim()
         return cleaned.ifEmpty { "file" }
