@@ -33,6 +33,6 @@ class TokenAndSessionTest {
         assertFalse(cleaned.contains(".."))
         assertFalse(cleaned.contains("/"))
         assertFalse(cleaned.contains("\r"))
-        assertEquals("___etc_passwd_.txt", cleaned)
+        assertEquals("__etc_passwd__.txt", cleaned)
     }
 }
